@@ -100,15 +100,34 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEstimator }) => {
           <div className="lg:col-span-5 relative flex items-center justify-center">
             <div className="w-full relative rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-900/50 shadow-2xl group">
               <img
-                src="/src/assets/images/hero_developer_workspace_1794295662000.jpg"
+                src="/images/hero/hero-workspace.jpg"
                 alt="Mohammed Talha developer engineering studio setup"
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.src = '/images/profile/talha.jpeg';
+                }}
                 className="w-full h-full object-cover min-h-[380px] lg:min-h-[460px] group-hover:scale-[1.02] transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" />
 
+              {/* Floating Verified Engineer Badge in Top Left */}
+              <div className="absolute top-4 left-4 p-2.5 pr-4 rounded-xl bg-neutral-950/80 backdrop-blur-md border border-neutral-800/80 flex items-center gap-2.5 shadow-lg">
+                <img
+                  src="/images/profile/talha.jpeg"
+                  alt="Mohammed Talha"
+                  className="w-9 h-9 rounded-full object-cover border-2 border-amber-400"
+                />
+                <div>
+                  <div className="text-xs font-bold text-white flex items-center gap-1">
+                    <span>Mohammed Talha</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  </div>
+                  <div className="text-[10px] text-amber-400 font-mono">Lead Flutter Engineer</div>
+                </div>
+              </div>
+
               {/* Verified delivery badge in bottom overlay */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-neutral-950/80 backdrop-blur-md border border-neutral-800 text-neutral-100 text-xs">
+              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-neutral-950/80 backdrop-blur-md border border-neutral-800 text-neutral-100 text-xs">
                 <div className="flex items-center justify-between pb-2 border-b border-neutral-800 mb-2">
                   <span className="font-semibold text-amber-400">Featured Deployment</span>
                   <span className="font-mono text-neutral-400">Live in Malaysia</span>

@@ -22,11 +22,11 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ onFilterProjectsBy
   const skills: SkillItem[] = [
     {
       id: 'flutter',
-      name: 'Flutter & Dart',
+      name: 'Flutter & Dart (Cubit / GetX)',
       category: 'mobile',
-      categoryLabel: 'Cross-Platform Mobile',
-      experience: 'Primary Mobile Framework',
-      highlightProjects: ['Tamu Gold', 'SMS Deen', 'Meena Jewellers', 'BeeBag', 'TNReacts'],
+      categoryLabel: 'Lead Mobile Engineering',
+      experience: 'Enterprise Scale (20M+ Users)',
+      highlightProjects: ['Aditya Birla Capital', 'Tamu Gold ($12M+)', 'SMS Deen', 'Beebag'],
       accentColor: '#02569B',
       iconSvg: (
         <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current text-[#02569B]">
@@ -35,19 +35,19 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ onFilterProjectsBy
       ),
     },
     {
-      id: 'react-native',
-      name: 'React Native',
+      id: 'upi-fintech',
+      name: 'UPI, UPI Lite & BBPS FinTech',
       category: 'mobile',
-      categoryLabel: 'Mobile App Engine',
-      experience: 'Enterprise SuperApps',
-      highlightProjects: ['ABCD - Aditya Birla Capital'],
-      accentColor: '#61DAFB',
+      categoryLabel: 'Regulated Payment Modules',
+      experience: 'Instant Micro-Payments & PPI',
+      highlightProjects: ['Aditya Birla Capital', 'Tamu Gold Ledgers', 'SMS Deen'],
+      accentColor: '#F59E0B',
       iconSvg: (
-        <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current text-[#61DAFB]">
-          <ellipse cx="12" cy="12" rx="10" ry="4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <ellipse cx="12" cy="12" rx="10" ry="4.5" fill="none" stroke="currentColor" strokeWidth="1.5" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="10" ry="4.5" fill="none" stroke="currentColor" strokeWidth="1.5" transform="rotate(120 12 12)" />
-          <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+        <svg viewBox="0 0 24 24" className="w-6 h-6 fill-none stroke-current text-amber-500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+          <line x1="6" y1="15" x2="8" y2="15" />
+          <line x1="12" y1="15" x2="16" y2="15" />
         </svg>
       ),
     },

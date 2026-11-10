@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Phone, Copy, Check, Send, Sparkles, MessageSquare, Clock, ShieldCheck, ArrowRight } from 'lucide-react';
-import { InquiryFormData } from '../types';
-import { validateInquiryForm } from '../utils/estimator';
+import { Mail, Phone, Copy, Check, Sparkles, MessageSquare, Clock, ShieldCheck, ArrowRight, ExternalLink } from 'lucide-react';
 
 interface ContactSectionProps {
   attachedScope: string;
@@ -12,28 +10,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   attachedScope,
   onClearScope,
 }) => {
-  const [formData, setFormData] = useState<InquiryFormData>({
-    name: '',
-    email: '',
-    projectType: 'Mobile App (Flutter / React Native)',
-    budgetRange: '$5,000 – $10,000 USD',
-    message: '',
-    configuredScope: '',
-  });
-
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+
+  // Quick message composer state
+  const [selectedProjectType, setSelectedProjectType] = useState('Flutter Mobile App (iOS & Android)');
+  const [selectedBudget, setSelectedBudget] = useState('$5,000 – $10,000 USD');
+  const [customNote, setCustomNote] = useState('');
 
   useEffect(() => {
     if (attachedScope) {
-      setFormData((prev) => ({
-        ...prev,
-        configuredScope: attachedScope,
-        message: prev.message ? prev.message : `Hi Mohammed, I'd like to discuss the following scope:\n${attachedScope}`,
-      }));
+      setCustomNote(`I would like to discuss the following estimated scope:\n${attachedScope}`);
     }
   }, [attachedScope]);
 
@@ -48,303 +35,357 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const validation = validateInquiryForm(formData);
-    if (!validation.isValid) {
-      setErrors(validation.errors);
-      return;
+  // WhatsApp formatted URL generator
+  const getWhatsAppUrl = (customText?: string) => {
+    if (customText) {
+      return `https://wa.me/919092513847?text=${encodeURIComponent(customText)}`;
     }
+    const lines = [
+      `Hi Mohammed, I saw your portfolio and would like to discuss a project:`,
+      `• Focus: ${selectedProjectType}`,
+      `• Target Budget: ${selectedBudget}`,
+    ];
+    if (customNote.trim()) {
+      lines.push(`• Notes / Scope: ${customNote.trim()}`);
+    } else if (attachedScope) {
+      lines.push(`• Scope: ${attachedScope}`);
+    }
+    return `https://wa.me/919092513847?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
 
-    setErrors({});
-    setSubmitting(true);
-
-    setTimeout(() => {
-      setSubmitting(false);
-      setIsSubmitted(true);
-    }, 700);
+  // Mailto formatted URL generator
+  const getMailtoUrl = () => {
+    const subject = `[Project Inquiry] ${selectedProjectType}`;
+    const bodyLines = [
+      `Hi Mohammed,`,
+      ``,
+      `I would like to discuss an engineering engagement:`,
+      `- Project Type: ${selectedProjectType}`,
+      `- Target Budget: ${selectedBudget}`,
+    ];
+    if (customNote.trim()) {
+      bodyLines.push(``, `Project Summary:`, customNote.trim());
+    } else if (attachedScope) {
+      bodyLines.push(``, `Attached Scope:`, attachedScope);
+    }
+    bodyLines.push(``, `Looking forward to your reply.`);
+    return `mailto:talha5189s@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
   };
 
   return (
-    <section id="contact" className="py-24 border-t border-neutral-200 dark:border-neutral-800">
+    <section id="contact" className="py-24 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-950/40">
       <div className="max-w-7xl mx-auto px-6">
+        {/* Section Header */}
         <div className="max-w-3xl mb-14 space-y-3">
-          <div className="text-xs font-semibold tracking-wider uppercase text-amber-600 dark:text-amber-400">
-            Start a Conversation
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+            Direct Engagement Portal
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-50 tracking-tight">
-            Let’s Build Something Exceptional
+            Reach Out Directly
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-            Have a project brief, an architectural challenge, or a mobile app vision? Reach out directly to discuss timelines, technical feasibility, and next steps.
+            No complex forms to get lost in a database. Connect directly via WhatsApp or Email for instant technical feasibility, project scope discussions, or contract hiring.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Direct Access & Availability */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* Quick Contact Cards */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#0c1017] border border-neutral-200 dark:border-neutral-800 space-y-5 shadow-sm">
-              <div className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Direct Communication Channels
+        {/* Highlighted Direct Contact Channels Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-12">
+          {/* Card 1: WhatsApp (Primary Highlighted Channel) */}
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-500/10 via-white dark:via-[#0c1017] to-white dark:to-[#0c1017] border-2 border-emerald-500/40 dark:border-emerald-500/30 shadow-lg shadow-emerald-500/5 space-y-6 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-neutral-950 flex items-center justify-center shadow-md">
+                    <MessageSquare className="w-6 h-6 stroke-[2.5]" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                      WhatsApp Chat
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold uppercase tracking-wide">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        Fastest Reply
+                      </span>
+                    </h3>
+                    <p className="text-xs text-neutral-500">Direct mobile messaging · Typically responds within 1 hour</p>
+                  </div>
+                </div>
               </div>
 
-              {/* Email Block */}
-              <div className="space-y-1.5">
-                <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                  Business Inquiries & RFPs:
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
-                  <div className="flex items-center gap-2.5">
-                    <Mail className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span className="text-xs sm:text-sm font-mono font-medium text-neutral-900 dark:text-neutral-100 select-all">
-                      talha5189s@gmail.com
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy('talha5189s@gmail.com', 'email')}
-                    aria-label="Copy email address"
-                    className="p-1.5 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer"
-                  >
-                    {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-                  </button>
-                </div>
-                {copiedEmail && (
-                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                    ✓ Email copied to clipboard!
-                  </p>
-                )}
-              </div>
-
-              {/* Phone / WhatsApp Block */}
-              <div className="space-y-1.5">
-                <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                  Direct Line & WhatsApp:
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
-                  <div className="flex items-center gap-2.5">
-                    <Phone className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span className="text-xs sm:text-sm font-mono font-medium text-neutral-900 dark:text-neutral-100 select-all">
-                      (+91) 866-785-1162
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <a
-                      href="https://wa.me/918667851162"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-2 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded transition-colors"
-                    >
-                      WhatsApp
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('+918667851162', 'phone')}
-                      aria-label="Copy phone number"
-                      className="p-1.5 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer"
-                    >
-                      {copiedPhone ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-                    </button>
+              {/* Number Row */}
+              <div className="p-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+                <div>
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Direct Number:</div>
+                  <div className="text-sm sm:text-base font-mono font-bold text-neutral-900 dark:text-neutral-100 select-all">
+                    (+91) 90925-13847
                   </div>
                 </div>
-                {copiedPhone && (
-                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                    ✓ Phone number copied to clipboard!
-                  </p>
-                )}
-              </div>
-
-              {/* Response Promise */}
-              <div className="pt-2 flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400">
-                <Clock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>Response guarantee: Within 24 hours on all qualified inquiries.</span>
-              </div>
-            </div>
-
-            {/* Timezone & Working Model */}
-            <div className="p-6 rounded-2xl bg-neutral-100/70 dark:bg-[#0c1017] border border-neutral-200 dark:border-neutral-800 space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                Global Timezone Coverage
-              </div>
-              <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                Based in Chennai, India (IST / UTC+5:30). Regularly collaborate across European (BST/CEST), US East Coast (EDT), and Southeast Asian (SGT/MYT) working hours with dedicated daily overlap.
-              </p>
-              <div className="pt-1 flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-                <ShieldCheck className="w-4 h-4" />
-                <span>NDA & Confidentiality Agreements Welcomed</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Client Inquiry & Scope Submission Form */}
-          <div className="lg:col-span-7 bg-white dark:bg-[#0c1017] p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-sm">
-            {isSubmitted ? (
-              <div className="text-center py-12 px-4 space-y-4">
-                <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto">
-                  <Check className="w-6 h-6 stroke-[3]" />
-                </div>
-                <h3 className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
-                  Inquiry Dispatched Successfully!
-                </h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-300 max-w-md mx-auto leading-relaxed">
-                  Thank you, <span className="font-semibold text-neutral-900 dark:text-white">{formData.name}</span>. I have received your project details and will review the requirements and respond to <span className="font-mono text-amber-500">{formData.email}</span> within 24 hours.
-                </p>
-                <div className="pt-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsSubmitted(false);
-                      setFormData({
-                        name: '',
-                        email: '',
-                        projectType: 'Mobile App (Flutter / React Native)',
-                        budgetRange: '$5,000 – $10,000 USD',
-                        message: '',
-                        configuredScope: '',
-                      });
-                      onClearScope();
-                    }}
-                    className="px-5 py-2.5 text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-lg text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
-                  >
-                    Submit Another Inquiry
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Scope Attachment Banner (If passed from Estimator) */}
-                {formData.configuredScope && (
-                  <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start justify-between gap-3 text-xs">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 font-bold text-amber-800 dark:text-amber-300">
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Attached Project Scope Configuration</span>
-                      </div>
-                      <p className="text-amber-900/80 dark:text-amber-200/80 text-[11px] leading-relaxed">
-                        {formData.configuredScope}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFormData((p) => ({ ...p, configuredScope: '' }));
-                        onClearScope();
-                      }}
-                      className="text-[11px] text-amber-700 dark:text-amber-400 hover:underline shrink-0"
-                    >
-                      Clear
-                    </button>
-                  </div>
-                )}
-
-                {/* Name & Email Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="inquiry-name" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                      Your Name <span className="text-amber-500">*</span>
-                    </label>
-                    <input
-                      id="inquiry-name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Alex Mercer"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
-                    />
-                    {errors.name && <p className="text-[11px] text-rose-500">{errors.name}</p>}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="inquiry-email" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                      Business Email <span className="text-amber-500">*</span>
-                    </label>
-                    <input
-                      id="inquiry-email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="alex@company.com"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
-                    />
-                    {errors.email && <p className="text-[11px] text-rose-500">{errors.email}</p>}
-                  </div>
-                </div>
-
-                {/* Project Category & Budget Range */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="inquiry-type" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                      Project Nature
-                    </label>
-                    <select
-                      id="inquiry-type"
-                      value={formData.projectType}
-                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
-                    >
-                      <option value="Mobile App (Flutter / React Native)">Mobile App (Flutter / React Native)</option>
-                      <option value="FinTech & Digital Ledger System">FinTech & Digital Ledger System</option>
-                      <option value="Full-Stack Web MVP (Next.js)">Full-Stack Web MVP (Next.js)</option>
-                      <option value="Headless E-Commerce & Retail">Headless E-Commerce & Retail</option>
-                      <option value="Legacy Refactor & Architecture Audit">Legacy Refactor & Architecture Audit</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="inquiry-budget" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                      Target Budget Range (USD)
-                    </label>
-                    <select
-                      id="inquiry-budget"
-                      value={formData.budgetRange}
-                      onChange={(e) => setFormData({ ...formData, budgetRange: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
-                    >
-                      <option value="$3,000 – $5,000 USD">$3,000 – $5,000 USD (Sprint MVP)</option>
-                      <option value="$5,000 – $10,000 USD">$5,000 – $10,000 USD (Core Product)</option>
-                      <option value="$10,000 – $25,000 USD">$10,000 – $25,000 USD (Comprehensive Suite)</option>
-                      <option value="$25,000+ USD">$25,000+ USD (Enterprise Ecosystem)</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Message / Brief */}
-                <div className="space-y-1.5">
-                  <label htmlFor="inquiry-message" className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                    Project Summary & Desired Timeline <span className="text-amber-500">*</span>
-                  </label>
-                  <textarea
-                    id="inquiry-message"
-                    required
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Describe what you are building, key user journeys, any existing systems, and target launch date..."
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
-                  />
-                  {errors.message && <p className="text-[11px] text-rose-500">{errors.message}</p>}
-                </div>
-
-                {/* Submit Button */}
                 <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full py-3.5 px-6 text-xs sm:text-sm font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 disabled:opacity-50 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  type="button"
+                  onClick={() => handleCopy('+919092513847', 'phone')}
+                  aria-label="Copy phone number"
+                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
-                  {submitting ? (
-                    <span>Routing Inquiry...</span>
+                  {copiedPhone ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                    </>
                   ) : (
                     <>
-                      <span>Send Project Inquiry</span>
-                      <Send className="w-3.5 h-3.5" />
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
                     </>
                   )}
                 </button>
-              </form>
-            )}
+              </div>
+
+              {/* Quick Prompt Chips */}
+              <div className="space-y-2 pt-1">
+                <div className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                  Tap to launch with a pre-filled message:
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={getWhatsAppUrl('Hi Mohammed, I have a Flutter mobile app project to discuss.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors cursor-pointer"
+                  >
+                    💬 Discuss Flutter App
+                  </a>
+                  <a
+                    href={getWhatsAppUrl('Hi Mohammed, I would like to consult on a FinTech / UPI payment architecture.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors cursor-pointer"
+                  >
+                    💳 FinTech Architecture
+                  </a>
+                  <a
+                    href={getWhatsAppUrl('Hi Mohammed, I would like to check your availability for an upcoming contract role.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors cursor-pointer"
+                  >
+                    🤝 Contract / Advisory
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Prominent Action Button */}
+            <a
+              href="https://wa.me/919092513847"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer group"
+            >
+              <MessageSquare className="w-5 h-5 fill-neutral-950" />
+              <span>Chat on WhatsApp Now</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+
+          {/* Card 2: Direct Email (Highlighted Secondary Channel) */}
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-white dark:bg-[#0c1017] border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-12 h-12 rounded-2xl bg-amber-500 text-neutral-950 flex items-center justify-center shadow-md">
+                    <Mail className="w-6 h-6 stroke-[2.5]" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                      Direct Email
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-semibold uppercase tracking-wide">
+                        RFPs & Specs
+                      </span>
+                    </h3>
+                    <p className="text-xs text-neutral-500">Official business inquiries · Guaranteed response within 24 hours</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Email Address Row */}
+              <div className="p-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+                <div>
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Direct Inbox:</div>
+                  <div className="text-sm sm:text-base font-mono font-bold text-neutral-900 dark:text-neutral-100 select-all">
+                    talha5189s@gmail.com
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('talha5189s@gmail.com', 'email')}
+                  aria-label="Copy email address"
+                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <span className="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Additional Context */}
+              <div className="space-y-3 pt-1 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span>Based in Chennai, India (IST / UTC+5:30) with regular overlap across US, UK & SE Asia.</span>
+                </div>
+                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-medium">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>Mutual NDA & confidentiality agreements supported for proprietary products.</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Button */}
+            <a
+              href="mailto:talha5189s@gmail.com?subject=[Project%20Inquiry]%20Mobile%20App%20Development"
+              className="w-full py-4 px-6 rounded-2xl bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:hover:bg-white text-white dark:text-neutral-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-md transition-all cursor-pointer group"
+            >
+              <Mail className="w-5 h-5 text-amber-400 dark:text-amber-600" />
+              <span>Launch Email Draft</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+        </div>
+
+        {/* Optional Interactive Quick-Composer (1-Click Format to WhatsApp or Email) */}
+        <div className="p-7 sm:p-9 rounded-3xl bg-white dark:bg-[#0c1017] border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <Sparkles className="w-4 h-4" />
+              <span>Optional: Quick Project Brief Formatter</span>
+            </div>
+            <h3 className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
+              Compose Your Inquiry (Dispatches Directly to WhatsApp or Email)
+            </h3>
+            <p className="text-xs text-neutral-500">
+              Select your requirements below to instantly generate a pre-formatted message sent directly to Mohammed with zero middleman.
+            </p>
+          </div>
+
+          {/* Attached Scope Notice if present */}
+          {attachedScope && (
+            <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start justify-between gap-3 text-xs">
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5 font-bold text-amber-800 dark:text-amber-300">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Estimated Scope Attached from Interactive Estimator:</span>
+                </div>
+                <p className="text-amber-900/80 dark:text-amber-200/80 text-[11px] leading-relaxed">
+                  {attachedScope}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onClearScope}
+                className="text-[11px] text-amber-700 dark:text-amber-400 hover:underline shrink-0 cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+          )}
+
+          {/* Project Type Chips */}
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+              Project Category:
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {[
+                'Flutter Mobile App (iOS & Android)',
+                'FinTech & Digital Ledger System',
+                'Full-Stack Web MVP (React / Next.js)',
+                'Architecture Audit & Performance Sprints',
+              ].map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={() => setSelectedProjectType(type)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+                    selectedProjectType === type
+                      ? 'bg-amber-500 text-neutral-950 font-bold shadow-sm'
+                      : 'bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800'
+                  }`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Budget Range Chips */}
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+              Target Budget Tier:
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {[
+                '$3,000 – $5,000 USD (Sprint MVP)',
+                '$5,000 – $10,000 USD (Core Product)',
+                '$10,000 – $25,000 USD (Comprehensive Suite)',
+                '$25,000+ USD (Enterprise Ecosystem)',
+              ].map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => setSelectedBudget(b)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+                    selectedBudget === b
+                      ? 'bg-amber-500 text-neutral-950 font-bold shadow-sm'
+                      : 'bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800'
+                  }`}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Optional Note */}
+          <div className="space-y-1.5">
+            <label htmlFor="custom-note" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+              Brief Description or Timeline (Optional):
+            </label>
+            <textarea
+              id="custom-note"
+              rows={3}
+              value={customNote}
+              onChange={(e) => setCustomNote(e.target.value)}
+              placeholder="e.g. Need to build a cross-platform fintech app with UPI payments and target launch in 8 weeks..."
+              className="w-full px-4 py-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs sm:text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+            />
+          </div>
+
+          {/* Instant Dispatch Action Buttons */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+            >
+              <MessageSquare className="w-4 h-4 stroke-[2.5]" />
+              <span>Send Formatted Scope via WhatsApp</span>
+            </a>
+            <a
+              href={getMailtoUrl()}
+              className="py-3.5 px-6 rounded-2xl bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+            >
+              <Mail className="w-4 h-4 text-amber-400" />
+              <span>Send Formatted Scope via Email</span>
+            </a>
           </div>
         </div>
       </div>

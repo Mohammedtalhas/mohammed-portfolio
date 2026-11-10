@@ -19,13 +19,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEstimator }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           {/* Left Column: Typographic Hierarchy & Client Value Proposition */}
           <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
-            {/* Unboxed clean kicker with typographic separator */}
-            <div className="flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-neutral-500 dark:text-neutral-400">
-              <span className="font-semibold text-amber-600 dark:text-amber-400">Available For Q1/Q2 Engagements</span>
-              <span aria-hidden="true">·</span>
-              <span>Full-Stack & Mobile</span>
-              <span aria-hidden="true">·</span>
-              <span>FinTech & E-Commerce</span>
+            {/* Unboxed clean kicker with pulse badge and typographic separator */}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-wide text-neutral-500 dark:text-neutral-400">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider text-[11px]">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                Available For New Projects · Q1/Q2 Engagements
+              </span>
+              <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
+              <span className="uppercase tracking-wider">Flutter & Mobile</span>
+              <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-700">·</span>
+              <span className="uppercase tracking-wider">FinTech & Web</span>
             </div>
 
             {/* Display Headline */}
@@ -40,14 +43,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEstimator }) => {
             {/* Subtitle / Lead Copy */}
             <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-2xl">
               I help ambitious founders, luxury retail houses, and enterprise fintechs engineer production-grade
-              cross-platform mobile applications (Flutter, React Native) and resilient full-stack platforms. Proven across $12M+ in real transaction volume.
+              cross-platform mobile applications in <strong className="text-neutral-900 dark:text-neutral-100 font-semibold">Flutter</strong> and resilient full-stack platforms. Proven across 20M+ active users and $12M+ in real transaction volume.
             </p>
 
             {/* Client Confidence Value Points */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Bank-Grade FinTech & Double-Entry Ledgers</span>
+                <span>UPI, UPI Lite & Regulated FinTech Modules</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -55,7 +58,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEstimator }) => {
               </div>
               <div className="flex items-center gap-2">
                 <Smartphone className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>60fps Flutter & Native Swift/Kotlin Bridges</span>
+                <span>60fps Flutter (Cubit / GetX) & Native Bridges</span>
               </div>
               <div className="flex items-center gap-2">
                 <Code2 className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -64,10 +67,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEstimator }) => {
             </div>
 
             {/* Action Zone */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
+            <div className="flex flex-wrap items-center gap-3 pt-4">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-950 bg-amber-400 hover:bg-amber-300 rounded-lg shadow-md transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold text-neutral-950 bg-amber-400 hover:bg-amber-300 rounded-lg shadow-md transition-all cursor-pointer whitespace-nowrap"
               >
                 <span>Book a Discovery Consultation</span>
                 <ArrowRight className="w-4 h-4" />
@@ -76,11 +79,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEstimator }) => {
               <button
                 type="button"
                 onClick={onOpenEstimator}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium text-neutral-800 dark:text-neutral-200 bg-white dark:bg-neutral-800/80 hover:bg-neutral-100 dark:hover:bg-neutral-700/80 border border-neutral-300 dark:border-neutral-700 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium text-neutral-800 dark:text-neutral-200 bg-white dark:bg-neutral-800/80 hover:bg-neutral-100 dark:hover:bg-neutral-700/80 border border-neutral-300 dark:border-neutral-700 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Sparkles className="w-4 h-4 text-amber-500" />
                 <span>Estimate My Project Scope</span>
               </button>
+
+              <a
+                href="/assets/aistudio/Mohammed_Talha_Resume_Flutter_Mobile_Developer.docx_d1939ef1.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white bg-neutral-100 dark:bg-neutral-900/60 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-lg transition-colors whitespace-nowrap"
+              >
+                <span>Download Resume (PDF)</span>
+              </a>
             </div>
           </div>
 
@@ -114,28 +126,28 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEstimator }) => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
             <div className="space-y-1">
               <div className="text-3xl lg:text-4xl font-extrabold text-neutral-900 dark:text-neutral-50 font-mono-numbers">
+                20M+
+              </div>
+              <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                Active Users (ABCD SuperApp)
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="text-3xl lg:text-4xl font-extrabold text-neutral-900 dark:text-neutral-50 font-mono-numbers">
                 $12M+
               </div>
               <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                Gold & FinTech Volume Handled
+                Annual Gold & FinTech Volume
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="text-3xl lg:text-4xl font-extrabold text-neutral-900 dark:text-neutral-50 font-mono-numbers">
-                10+
+                5+ Yrs
               </div>
               <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                Production Apps & Systems Shipped
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <div className="text-3xl lg:text-4xl font-extrabold text-neutral-900 dark:text-neutral-50 font-mono-numbers">
-                100k+
-              </div>
-              <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                Active Users Across Ecosystems
+                Flutter & Cloud Engineering
               </div>
             </div>
 

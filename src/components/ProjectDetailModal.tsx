@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, ExternalLink, ArrowRight, ShieldCheck, CheckCircle2, Smartphone, Globe, Layers } from 'lucide-react';
 import { Project } from '../types';
+import { ProjectMediaFrame } from './ProjectMediaFrame';
 
 interface ProjectDetailModalProps {
   project: Project | null;
@@ -78,15 +79,13 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </p>
           </div>
 
-          {/* Hero Visual Mockup */}
-          <div className="rounded-xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-950 aspect-[16/9] relative">
-            <img
-              src={project.heroImage}
-              alt={`${project.title} platform showcase`}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-          </div>
+          {/* Hero Visual Showcase in Styled Smartphone or Browser Chassis */}
+          <ProjectMediaFrame
+            project={project}
+            imageSrc={project.heroImage}
+            altText={`${project.title} platform showcase`}
+            isModalView={true}
+          />
 
           {/* Quantitative Impact Strip */}
           {project.metrics && project.metrics.length > 0 && (

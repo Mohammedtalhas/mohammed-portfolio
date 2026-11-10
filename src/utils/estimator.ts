@@ -123,8 +123,8 @@ export function calculateProjectEstimate(input: ProjectScopeInput): ProjectEstim
       input.platform === 'web'
         ? []
         : input.platform === 'fintech-superapp'
-        ? ['Flutter / Dart', 'Native Swift iOS (SSO)', 'Android NDK/Kotlin']
-        : ['Flutter (iOS + Android)', 'React Native'],
+        ? ['Flutter / Dart (Cubit)', 'UPI / UPI Lite & BBPS', 'Native Swift & Kotlin Bridges']
+        : ['Flutter (iOS + Android, Cubit)', 'Native Kotlin & Swift Bridges'],
     backend:
       input.platform === 'fintech-superapp'
         ? ['Node.js / Express', 'Laravel REST API', 'Redis Cache']

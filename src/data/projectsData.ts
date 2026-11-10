@@ -64,31 +64,32 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'abcd-aditya-birla',
-    title: 'ABCD - Aditya Birla Capital',
-    subtitle: 'Comprehensive Financial Services Super App',
+    title: 'ABCD - Aditya Birla Capital Digital',
+    subtitle: 'Flagship Enterprise Financial Services Super App (20M+ Active Users)',
     clientName: 'Aditya Birla Capital',
     category: 'fintech',
-    categoryLabel: 'Enterprise Mobile',
-    shortDesc: 'A comprehensive financial super app offering UPI payments, loans, insurance, and investments.',
+    categoryLabel: 'Enterprise Flutter SuperApp',
+    shortDesc: 'Flagship multi-service fintech super app built in Flutter serving 20M+ active users with instant UPI, UPI Lite, BBPS, and PPI.',
     fullDesc:
-      'Contributed to the multi-module architecture of ABCD (Aditya Birla Capital Digital), a flagship enterprise financial super-app unifying UPI instant payments, personal loan disbursals, mutual fund investments, and health & life insurance in one cohesive ecosystem.',
+      'Architected and scaled core Flutter application modules for ABCD (Aditya Birla Capital Digital), a flagship enterprise financial super-app serving 20M+ active users. Led the architectural overhaul from a legacy codebase to a modular Cubit-based state management pattern, engineered UPI Lite micro-payments for ultra-low latency, integrated Bharat Bill Payment System (BBPS), and managed compliant PPI (Prepaid Payment Instruments) and vendor payment flows with robust native Android/iOS interoperability (Kotlin/Swift).',
     challenge:
-      'Enterprise regulatory compliance, strict banking SDK integration, zero-leakage Single Sign-On (SSO), and maintaining 60fps UI performance while running heavy analytical dashboards on varied consumer hardware.',
+      'Migrating a high-traffic legacy codebase into a clean, testable Cubit architecture without disrupting millions of daily financial transactions, achieving near-instant processing for UPI Lite micro-payments, and adhering strictly to banking and regulatory security standards.',
     solution:
-      'Developed modular native bridge components in Swift and Kotlin, orchestrated secure biometrics, and built streamlined onboarding flows with zero-latency form validation.',
-    technologies: ['React Native', 'Swift (iOS SSO)', 'Kotlin / Android', 'TypeScript', 'Redux Toolkit', 'REST APIs'],
+      'Engineered core UPI & BBPS integrations in Flutter, spearheaded migration to Cubit state management, built native bridges in Kotlin and Swift for secure biometric authentication and hardware SSO, and embedded automated push notifications (FCM) and Firebase Analytics for strategic product insights.',
+    technologies: ['Flutter', 'Dart', 'Cubit', 'UPI & UPI Lite', 'BBPS', 'PPI Flows', 'Kotlin / Android', 'Swift / iOS', 'Apigee', 'Firebase Analytics', 'FCM'],
     metrics: [
-      { value: '1M+', label: 'Daily Transactions', description: 'Enterprise scale throughput' },
-      { value: '< 1.2s', label: 'Cold App Launch', description: 'Optimized bytecode bundling' },
-      { value: 'Bank-Grade', label: 'Security & SSO', description: 'Compliant with RBI & SEBI guidelines' },
+      { value: '20M+', label: 'Active User Base', description: 'Enterprise-scale financial app' },
+      { value: '< 1s', label: 'UPI Lite Latency', description: 'Near-instant micro-payments' },
+      { value: '100%', label: 'Cubit Architecture', description: 'Modularized legacy codebase' },
+      { value: 'Bank-Grade', label: 'PPI & BBPS Compliance', description: 'Strict financial regulations' },
     ],
     heroImage: '/images/projects/abcd-gallery-2.png',
     screenshots: [
       '/images/projects/abcd-gallery-2.png',
     ],
     featured: true,
-    year: '2023',
-    platformBadges: ['Enterprise iOS & Android', 'FinTech SuperApp'],
+    year: '2024 – Present',
+    platformBadges: ['Enterprise Flutter App', 'UPI & UPI Lite', '20M+ Active Users'],
   },
   {
     id: 'runtensor',
@@ -231,29 +232,31 @@ export const PROJECTS: Project[] = [
   {
     id: 'getbuzz',
     title: 'GetBuzz (BeeBag)',
-    subtitle: 'Sustainable Retail Rewards & Eco-Shopping Mobile App',
-    clientName: 'BeeBag Environmental Initiatives',
+    subtitle: 'Sustainable Retail Rewards & Smart Receipt OCR Platform',
+    clientName: 'BeeBag Environmental Initiatives (Malaysia)',
     category: 'mobile',
     categoryLabel: 'Mobile App & GreenTech',
-    shortDesc: 'A comprehensive e-commerce platform available on both web and mobile.',
+    shortDesc: 'Cross-platform Flutter mobile & Angular web platform with AI OCR receipt scanning, .NET Core microservices, and GCP auto-scaling.',
     fullDesc:
-      'A mobile loyalty application incentivizing shoppers to bring reusable bags to retail stores by earning points redeemable for discounts, cashbacks, and environmental donations.',
+      'Engineered a cross-platform ecosystem with Flutter (mobile) and Angular (web), utilizing GetX and NgRx for state management. Orchestrated backend services with .NET Core API and Apigee API Gateway for enhanced security, deployed on Google Cloud Platform with auto-scaling. Developed a custom AI OCR model containerized in Docker to extract text from shopping receipts, structured Firestore for real-time streaming alongside MySQL datasets, and implemented WebSocket data streaming and regional Malaysia location optimization.',
     challenge:
-      'NFC/QR code scanning speed at supermarket checkout counters, fraud prevention for scan repetitions, and battery-efficient location detection.',
+      'Processing diverse retail receipts with varying print qualities, ensuring sub-second OCR text extraction via Docker, and maintaining real-time data streaming across thousands of retail transactions in Malaysia without latency.',
     solution:
-      'Developed with Flutter and Firebase, featuring instantaneous QR scan verification, dynamic gamification badges, and partner merchant dashboards.',
-    technologies: ['Flutter', 'Dart', 'Firebase Auth', 'Firestore', 'Cloud Functions', 'Node.js'],
+      'Deployed an AI OCR model in Docker, connected to .NET Core APIs behind an Apigee API Gateway on GCP. Used GetX in Flutter for smooth 60fps UI, integrated Firestore for live balance sync, and developed a Power BI analytics dashboard for B2B merchant stakeholders.',
+    technologies: ['Flutter', 'Dart', 'GetX', 'Angular', 'NgRx', '.NET Core API', 'Apigee Gateway', 'GCP', 'Docker', 'AI OCR Model', 'Firestore', 'MySQL', 'WebSockets'],
     metrics: [
       { value: '40,000+', label: 'Plastic Bags Eliminated', description: 'Verified merchant scans' },
-      { value: '150+', label: 'Partner Retail Stores', description: 'Active merchant network' },
+      { value: '< 2s', label: 'AI Receipt OCR Parsing', description: 'Docker containerized extraction' },
+      { value: '150+', label: 'Partner Retail Stores', description: 'Active merchant network in Malaysia' },
+      { value: '100%', label: 'GCP Auto-Scaling', description: 'Seamless peak traffic handling' },
     ],
     heroImage: '/images/projects/beebag.png',
     screenshots: [
       '/images/projects/beebag.png',
     ],
     featured: false,
-    year: '2022',
-    platformBadges: ['Flutter iOS & Android', 'Firebase Backend'],
+    year: '2023 – 2024',
+    platformBadges: ['Flutter & Angular', '.NET Core & Apigee', 'Docker AI OCR'],
   },
   {
     id: 'tnreacts',
@@ -288,17 +291,17 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
   {
     id: 'mobile-engineering',
     title: 'Production Mobile App Engineering',
-    tagline: 'Native performance on iOS & Android with Flutter or React Native',
+    tagline: 'Native 60fps performance on iOS & Android with Flutter & native bridges',
     typicalTimeline: '3 – 6 Weeks',
     focusArea: 'Cross-Platform Mobile Apps',
     deliverables: [
       'Single codebase for iOS & Android with native platform feel',
       'Biometric authentication (FaceID / Fingerprint) & OAuth SSO',
-      'Payment gateways (Stripe, Razorpay, Apple Pay, Google Pay)',
+      'Payment gateways (UPI, Stripe, Razorpay, Apple Pay, Google Pay)',
       'Offline-first local caching (SQLite / Hive)',
       'Complete App Store & Google Play Store release & compliance',
     ],
-    recommendedTech: ['Flutter & Dart', 'React Native', 'Swift (iOS SSO)', 'Firebase'],
+    recommendedTech: ['Flutter & Dart (Cubit)', 'Kotlin & Swift Bridges', 'Firebase', 'REST APIs'],
     idealFor: 'Founders and businesses needing a dependable mobile app ready for store submission.',
   },
   {
@@ -337,6 +340,24 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
 
 export const TESTIMONIALS: Testimonial[] = [
   {
+    id: 'beebag-review',
+    quote:
+      'Mohammed built our cross-platform Flutter app and containerized AI receipt OCR engine from scratch. His state management with GetX and backend orchestration on GCP handled our merchant expansion across Malaysia with zero downtime. He is one of the most reliable and rigorous Flutter engineers I’ve worked with.',
+    author: 'Bryan Yap',
+    role: 'Co-Founder & CEO',
+    company: 'BeeBag Environmental Initiatives (Malaysia)',
+    verifiedDeliverable: 'Flutter Mobile App, AI OCR & GCP Microservices',
+  },
+  {
+    id: 'tnreacts-review',
+    quote:
+      'Handling high-velocity live stream reactions without latency was our primary engineering hurdle. Mohammed engineered sub-second WebSocket synchronization between the Flutter mobile app and web platform, effortlessly handling over 100,000 live community interactions during peak sports events.',
+    author: 'Karthik Narayanan',
+    role: 'Head of Digital Product',
+    company: 'TN Media Group',
+    verifiedDeliverable: 'TNReacts Flutter Mobile & Real-time Web Platform',
+  },
+  {
     id: 'tamu-review',
     quote:
       'Mohammed engineered our Tamu Gold platform from the ground up. He handled the intricate balance between our Laravel backend and the Android app flawlessly. In our first year, we cleared over $12M in gold trading volume with zero ledger discrepancies. He is our trusted go-to engineer.',
@@ -348,42 +369,33 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'sms-deen-review',
     quote:
-      'Our customers love the mobile jewelry catalog and monthly gold installment feature Mohammed built. App store reviews went from 3.6 to 4.8, and our digital sales nearly tripled in 6 months. Exceptional communication and technical rigor.',
+      'Our customers love the mobile jewelry catalog and monthly gold installment feature Mohammed built in Flutter. App store reviews went from 3.6 to 4.8, and our digital sales nearly tripled in 6 months. Exceptional communication and technical rigor.',
     author: 'Mohamed Deen',
     role: 'Operations Head',
     company: 'SMS Deen Jewellers',
-    verifiedDeliverable: 'SMS Deen Mobile App & E-Commerce',
-  },
-  {
-    id: 'thursday-review',
-    quote:
-      'Moving to a headless storefront with Mohammed reduced our cart drop-off by 42%. The page loads feel instantaneous. His attention to design nuances and snappy client-side state makes him stand out from ordinary developers.',
-    author: 'Priya Sundaram',
-    role: 'Founder & Creative Lead',
-    company: 'Thursday Apparel',
-    verifiedDeliverable: 'Headless E-Commerce Architecture',
+    verifiedDeliverable: 'SMS Deen Flutter Mobile App & E-Commerce',
   },
 ];
 
 export const TOOLKIT_CATEGORIES = [
   {
-    name: 'Mobile Development',
-    skills: ['Flutter & Dart', 'React Native', 'Swift (iOS Native & SSO)', 'Android NDK / Java', 'App Store & Play Store CI/CD'],
+    name: 'Mobile Engineering',
+    skills: ['Flutter (5+ Years)', 'Dart', 'Cubit & GetX', 'Kotlin (Android Native)', 'Swift (iOS Native & SSO)', 'UPI & UPI Lite', 'BBPS & PPI', 'App Store & Play Store CI/CD'],
   },
   {
-    name: 'Frontend Engineering',
-    skills: ['React 19', 'Next.js 15 (App Router)', 'TypeScript', 'Tailwind CSS v4', 'Motion Animations', 'HTML5 / Modern CSS'],
+    name: 'FinTech & Payments',
+    skills: ['UPI Lite (Instant)', 'BBPS Utility Payments', 'PPI (Prepaid Instruments)', 'Vendor Payment Flows', 'Double-Entry Ledgers', 'Stripe & Razorpay', 'FPX Payment Gateways'],
   },
   {
-    name: 'Backend & APIs',
-    skills: ['Node.js & Express', 'Laravel (PHP)', 'RESTful APIs', 'WebSockets', 'GraphQL', 'Microservices Architecture'],
+    name: 'Backend & Cloud APIs',
+    skills: ['Node.js & Express', '.NET Core API', 'FastAPI', 'Laravel (PHP)', 'Apigee API Gateway', 'WebSockets Streaming', 'RESTful Architectures'],
   },
   {
-    name: 'Databases & Cloud',
-    skills: ['PostgreSQL', 'MySQL', 'Firebase Firestore & Auth', 'Redis (Caching & Pub/Sub)', 'Docker', 'Linux Server Deployment'],
+    name: 'Cloud, DevOps & Databases',
+    skills: ['Google Cloud Platform', 'AWS (EC2, Textract)', 'Azure & Azure DevOps', 'Docker & CI/CD', 'Terraform', 'Firestore', 'MySQL', 'MongoDB'],
   },
   {
-    name: 'Integrations & CMS',
-    skills: ['OpenCart & WooCommerce', 'Stripe & Razorpay Payment Gateways', 'FCM Push Notifications', 'Google Maps API'],
+    name: 'Quality & Observability',
+    skills: ['Firebase Analytics & FCM', 'SonarQube Quality Gates', 'Grafana', 'Power BI Dashboards', 'Agile / Jira', 'Atos 2x Excellence Awards'],
   },
 ];

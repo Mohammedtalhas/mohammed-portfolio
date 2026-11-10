@@ -4,6 +4,7 @@ import { Project, ProjectCategory } from '../types';
 import { PROJECTS } from '../data/projectsData';
 import { filterProjects } from '../utils/estimator';
 import { ProjectDetailModal } from './ProjectDetailModal';
+import { ProjectMediaFrame } from './ProjectMediaFrame';
 
 interface ProjectsSectionProps {
   onSelectProjectForQuote: (projectName: string) => void;
@@ -142,38 +143,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   className={`${colSpanClass} flex flex-col justify-between rounded-2xl overflow-hidden bg-white dark:bg-[#0c1017] border border-neutral-200 dark:border-neutral-800/80 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-300 shadow-sm hover:shadow-xl group`}
                 >
                   <div>
-                    {/* Visual Media Showcase */}
-                    <div className="relative aspect-[16/10] overflow-hidden bg-neutral-950">
-                      <img
-                        src={project.heroImage}
-                        alt={`${project.title} screenshot preview`}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
-
-                      {/* Top Badges / Category Kicker (Unboxed clean text) */}
-                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-xs text-white">
-                        <span className="font-mono text-[11px] font-medium bg-neutral-950/70 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
-                          {project.categoryLabel}
-                        </span>
-                        <span className="font-mono text-[11px] text-neutral-300">
-                          {project.year}
-                        </span>
-                      </div>
-
-                      {/* Prominent Lead Metric Overlay */}
-                      {project.metrics && project.metrics[0] && (
-                        <div className="absolute bottom-4 left-4 right-4 p-3 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-between text-white">
-                          <span className="text-xs text-neutral-300">
-                            {project.metrics[0].label}
-                          </span>
-                          <span className="font-mono font-bold text-amber-400 text-sm">
-                            {project.metrics[0].value}
-                          </span>
-                        </div>
-                      )}
-                    </div>
+                    {/* Visual Media Showcase in Styled Device/Browser Frame */}
+                    <ProjectMediaFrame
+                      project={project}
+                      imageSrc={project.heroImage}
+                      altText={`${project.title} screenshot preview`}
+                    />
 
                     {/* Content Section */}
                     <div className="p-6 space-y-4">
